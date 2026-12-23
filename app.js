@@ -866,7 +866,7 @@
       });
 
       // Label inside switch opposite to icon
-      sctx.font = '800 13px "JetBrains Mono", monospace';
+      sctx.font = '700 14px "Mali", cursive, sans-serif';
       sctx.fillStyle = isHyper ? '#ffffff' : '#000000';
       sctx.textBaseline = 'middle';
       sctx.fillText(isHyper ? 'HYPER' : 'CALM', isHyper ? 42 : 148, SH / 2);
