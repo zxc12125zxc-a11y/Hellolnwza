@@ -31,10 +31,11 @@
   --ticker-fg: #ffe135;
   --muted: #3d3d3d;
 
-  /* Typography */
-  --font-display: 'Space Grotesk', 'Noto Sans Thai', system-ui, sans-serif;
-  --font-body: 'Noto Sans Thai', 'Space Grotesk', system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Typography — Mali (matching reference site) */
+  --font-display: 'Mali', cursive, system-ui, sans-serif;
+  --font-body: 'Mali', cursive, system-ui, sans-serif;
+  --font-mono: 'Mali', cursive, system-ui, sans-serif;
+  --font-code: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Layout */
   --max-w: 1200px;
@@ -487,7 +488,7 @@ textarea {
   font-size: clamp(2.7rem, 5.9vw, 4.8rem);
   font-weight: 700;
   line-height: 1.08;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 
 .hero-title .hl {
@@ -648,7 +649,7 @@ textarea {
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1rem;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   border: var(--border);
   box-shadow: var(--shadow);
   cursor: grab;
@@ -833,7 +834,7 @@ textarea {
   font-family: var(--font-display);
   font-size: 1.45rem;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 
 .studio-card__desc {
