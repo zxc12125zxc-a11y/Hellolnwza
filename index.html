@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hellolnwza — Neubrutalism Interactive Landing Page</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='6' y='6' width='56' height='56' fill='%23000'/%3E%3Crect x='2' y='2' width='56' height='56' fill='%23ffe135' stroke='%23000' stroke-width='5'/%3E%3Ctext x='30' y='40' font-family='Arial,sans-serif' font-size='26' font-weight='900' text-anchor='middle' fill='%23000'%3EHZ%3C/text%3E%3C/svg%3E"
+  />
+  <meta
+    name="description"
+    content="Hellolnwza: หน้าเว็บ Landing Page สไตล์ Neubrutalism โทนสีสว่าง ขอบดำ 3px เงาดำทึบ 4px มุมเหลี่ยม พร้อมปุ่มมีลูกเล่น แคนวาสแอนิเมชัน และตัวสลับโทนสีสดแบบเรียลไทม์"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-palette="sunburst" data-accent3="on" data-hyper="off">
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress__bar" id="scroll-progress-bar"></div>
+  </div>
+
+  <!-- Full-viewport confetti & pop spark overlay -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Sticky Header -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" id="brand-link" aria-label="Hellolnwza หน้าแรก">
+        <span class="brand__mark" aria-hidden="true">HZ</span>
+        <span class="brand__text">
+          <span class="brand__name">Hellolnwza</span>
+          <span class="brand__sub">Neubrutal Lab v1</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="เมนูหลัก">
+        <a href="#lab" class="nav-link">Buttons Lab</a>
+        <a href="#playground" class="nav-link">Micro UI</a>
+        <a href="#palettes" class="nav-link">Palettes</a>
+        <a href="#tokens" class="nav-link">CSS Spec</a>
+        <a href="#hello" class="nav-link">Say Hello</a>
+      </nav>
+
+      <div class="nav-status">
+        <div class="status-chip status-chip--fps" title="เฟรมเรตแบบเรียลไทม์">
+          <span class="fps-dot" aria-hidden="true"></span>
+          <span id="fps-readout">60fps</span>
+        </div>
+        <div class="status-chip status-chip--counter" id="interaction-chip" title="นับทุกการกด เล่น ลาก และสลับโหมด">
+          <span id="interaction-count">0</span>
+          <span>plays</span>
+        </div>
+        <button type="button" class="sfx-btn" id="sfx-toggle" aria-pressed="true" title="เปิด/ปิดเสียงเอฟเฟกต์">
+          SFX: ON
+        </button>
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          MENU
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="เมนูมือถือ">
+      <a href="#lab" class="btn btn--yellow btn--sm">Buttons Lab</a>
+      <a href="#playground" class="btn btn--cyan btn--sm">Micro UI</a>
+      <a href="#palettes" class="btn btn--pink btn--sm">Palettes</a>
+      <a href="#tokens" class="btn btn--mint btn--sm">CSS Spec</a>
+      <a href="#hello" class="btn btn--dark btn--sm">Say Hello</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow-row">
+            <span class="brutal-tag brutal-tag--dark">NEUBRUTALISM · LIVE</span>
+            <span class="brutal-tag brutal-tag--pink">INTERACTIVE PLAYGROUND</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hello<br />
+            <span class="hl">lnwza</span>
+            <span class="hl hl--alt">Studio!</span>
+          </h1>
+
+          <p class="hero-copy">
+            เว็บโทนสว่างที่ <strong>ไม่ยอมนิ่ง</strong> — ขอบดำ <code>3px</code>, เงาดำทึบเลื่อน <code>4px</code>,
+            มุมเหลี่ยม <code>0px</code> และสีจัดเต็มพิกัด รวมลูกเล่นปุ่มแคนวาส แอนิเมชันขยำลงถังขยะ
+            สวิตช์พิกเซล และตัวสลับคู่สีที่กดเล่นได้จริงทุกชิ้น!
+          </p>
+
+          <div class="hero-actions">
+            <a href="#lab" class="btn btn--yellow btn--lg" id="hero-start-btn">
+              ไปลองเล่นปุ่มกันเลย →
+            </a>
+            <button type="button" class="btn btn--pink btn--lg" id="hero-confetti-btn">
+              กดจุดพลุกระดาษ!
+            </button>
+          </div>
+
+          <div class="hero-mini-specs">
+            <span class="spec-pill">border: 3px solid #000</span>
+            <span class="spec-pill">shadow: 4px 4px 0 #000</span>
+            <span class="spec-pill">border-radius: 0px</span>
+          </div>
+        </div>
+
+        <!-- Draggable Sticker Board -->
+        <div class="stage-card" id="stage-card">
+          <div class="stage-card__bar">
+            <div class="stage-dots" aria-hidden="true">
+              <span class="stage-dot stage-dot--1"></span>
+              <span class="stage-dot stage-dot--2"></span>
+              <span class="stage-dot stage-dot--3"></span>
+            </div>
+            <span>STICKER_BOARD.APP — DRAG ME!</span>
+          </div>
+          <div class="sticker-arena" id="sticker-arena" aria-label="กระดานสติกเกอร์ลากย้ายได้">
+            <div class="sticker sticker--1" data-sticker="1">POW!</div>
+            <div class="sticker sticker--2" data-sticker="2">3PX!</div>
+            <div class="sticker sticker--3" data-sticker="3">4PX SHADOW</div>
+            <div class="sticker sticker--4" data-sticker="4">0PX RADIUS</div>
+            <div class="sticker sticker--5" data-sticker="5">★ LNWZA</div>
+            <div class="sticker sticker--star" data-sticker="star" aria-hidden="true">✦</div>
+            <div class="hero-badge-center">ลากสติกเกอร์เล่นได้จริง!</div>
+            <div class="stage-hint">
+              <span class="stage-hint__label" id="drag-status">Drag count: 0</span>
+              <button type="button" class="stage-reset-btn" id="reset-stickers-btn">จัดเรียงใหม่</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Infinite Marquee -->
+    <div class="marquee" aria-label="จุดเด่นของ Hellolnwza">
+      <div class="marquee__track" id="marquee-track">
+        <div class="marquee__group">
+          <span>HELLOLNWZA</span><span class="marquee__sep"></span>
+          <span>BORDER 3PX SOLID #000</span><span class="marquee__sep"></span>
+          <span>SHADOW 4PX OFFSET</span><span class="marquee__sep"></span>
+          <span>ZERO BORDER RADIUS</span><span class="marquee__sep"></span>
+          <span>BRIGHT &amp; PLAYFUL UI</span><span class="marquee__sep"></span>
+          <span>LIVE 60FPS CANVAS</span><span class="marquee__sep"></span>
+        </div>
+        <div class="marquee__group" aria-hidden="true">
+          <span>HELLOLNWZA</span><span class="marquee__sep"></span>
+          <span>BORDER 3PX SOLID #000</span><span class="marquee__sep"></span>
+          <span>SHADOW 4PX OFFSET</span><span class="marquee__sep"></span>
+          <span>ZERO BORDER RADIUS</span><span class="marquee__sep"></span>
+          <span>BRIGHT &amp; PLAYFUL UI</span><span class="marquee__sep"></span>
+          <span>LIVE 60FPS CANVAS</span><span class="marquee__sep"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Studio Grid -->
+    <section class="section" id="lab">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="brutal-tag brutal-tag--cyan">01 · INTERACTIVE STUDIO</span>
+            <h2 class="section-title">สนามทดลองปุ่ม &amp; Micro-Interactions</h2>
+            <p class="section-desc">
+              ได้แรงบันดาลใจจาก Interactive UX/UI Suite แล้วจัดหนักใหม่ในสไตล์ Neubrutalism
+              ขอบดำคม 3px สีสด แตกต่างทุกสัมผัส
+            </p>
+          </div>
+          <span class="brutal-tag brutal-tag--dark" id="combo-badge">COMBO ×1</span>
+        </div>
+
+        <div class="studio-grid">
+          <!-- Card 01: Buttons UI V2 (Full Width) -->
+          <article class="studio-card studio-card--full studio-card--tint-yellow reveal" id="card-buttons">
+            <div class="studio-card__head">
+              <div>
+                <span class="brutal-tag brutal-tag--dark">01 · CANVAS PHYSICS</span>
+                <h3 class="studio-card__title">Buttons UI V2 — ปุ่มมีชีวิต 6 สไตล์</h3>
+                <p class="studio-card__desc">
+                  ลองเอาเมาส์ชี้แล้วคลิก! 3 ปุ่มบนขับเคลื่อนด้วยแคนวาส 60fps
+                  (<strong>Tile Sparks</strong>, <strong>Magnetic Goo</strong>, <strong>Particle Dots</strong>)
+                  ส่วน 3 ปุ่มล่างเป็นปุ่มลูกเล่นกวน ๆ ให้กดเพลินไม่มีเบื่อ
+                </p>
+              </div>
+            </div>
+
+            <div class="fx-btn-grid">
+              <div class="fx-btn-wrap">
+                <button type="button" class="fx-btn fx-btn--sparks" id="btn-sparks">
+                  <canvas id="canvas-sparks" aria-hidden="true"></canvas>
+                  <span class="fx-btn__label">LAUNCH →</span>
+                </button>
+                <div class="fx-btn__meta">
+                  <span>Tile Sparks Canvas</span>
+                  <span id="sparks-clicks">0 hits</span>
+                </div>
+              </div>
+
+              <div class="fx-btn-wrap">
+                <button type="button" class="fx-btn fx-btn--goo" id="btn-goo">
+                  <canvas id="canvas-goo" aria-hidden="true"></canvas>
+                  <span class="fx-btn__label">LET'S COLLABORATE</span>
+                </button>
+                <div class="fx-btn__meta">
+                  <span>Magnetic Ink Goo</span>
+                  <span id="goo-clicks">0 hits</span>
+                </div>
+              </div>
+
+              <div class="fx-btn-wrap">
+                <button type="button" class="fx-btn fx-btn--dots" id="btn-dots">
+                  <canvas id="canvas-dots" aria-hidden="true"></canvas>
+                  <span class="fx-btn__label">CREATE +</span>
+                </button>
+                <div class="fx-btn__meta">
+                  <span>Particle Pixel Dots</span>
+                  <span id="dots-clicks">0 hits</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="play-btn-strip">
+              <button type="button" class="btn btn--pink btn--lg" id="btn-bonk" style="height:60px;">
+                BONK ME! ★
+              </button>
+
+              <button type="button" class="btn charge-btn" id="btn-charge" title="กดค้างไว้จนเต็ม 100%">
+                <span class="charge-btn__fill" id="charge-fill"></span>
+                <span class="charge-btn__label" id="charge-label">กดค้างเพื่อชาร์จ (0%)</span>
+              </button>
+
+              <div class="fx-btn-wrap" style="gap:6px;">
+                <div class="dodge-arena" id="dodge-arena">
+                  <button type="button" class="btn btn--orange dodge-btn" id="btn-dodge">
+                    จับให้ได้สิ!
+                  </button>
+                </div>
+                <div class="dodge-toggle-row">
+                  <label class="mini-check" for="dodge-mode">
+                    <input type="checkbox" id="dodge-mode" checked />
+                    <span>โหมดหนีเมาส์</span>
+                  </label>
+                  <span id="dodge-count">หนีไป 0 ครั้ง</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 02: Delete Animation UI -->
+          <article class="studio-card studio-card--tint-pink reveal" id="playground">
+            <div class="studio-card__head">
+              <div>
+                <span class="brutal-tag brutal-tag--pink">02 · MICRO-INTERACTION</span>
+                <h3 class="studio-card__title">Delete Animation UI</h3>
+                <p class="studio-card__desc">
+                  กดปุ่มลบแล้วดูการ์ดเว็บน่าเบื่อขยำตัวปลิวลงถังขยะขอบดำ พร้อมฝาถังเด้งเปิดและเสียงกรุบกรอบ!
+                </p>
+              </div>
+            </div>
+
+            <div class="trash-lab">
+              <div class="trash-list" id="trash-list"></div>
+
+              <div class="trash-dock">
+                <div class="trash-bin-wrap">
+                  <div class="trash-bin" id="trash-bin" aria-hidden="true">
+                    <div class="trash-bin__lid"></div>
+                    <div class="trash-bin__body">
+                      <span class="trash-bin__slit"></span>
+                      <span class="trash-bin__slit"></span>
+                      <span class="trash-bin__slit"></span>
+                    </div>
+                  </div>
+                  <div>
+                    <div style="font-family:var(--font-display);font-weight:800;font-size:0.95rem;">
+                      ถังขยะความน่าเบื่อ
+                    </div>
+                    <div style="font-family:var(--font-mono);font-size:0.76rem;color:var(--muted);" id="trash-count">
+                      ลบไปแล้ว 0 ไฟล์
+                    </div>
+                  </div>
+                </div>
+                <button type="button" class="btn btn--yellow btn--sm" id="restore-trash-btn">
+                  กู้คืนทั้งหมด
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 03: Pixel Canvas Switch -->
+          <article class="studio-card studio-card--tint-cyan reveal" id="card-switch">
+            <div class="studio-card__head">
+              <div>
+                <span class="brutal-tag brutal-tag--cyan">03 · PIXEL CANVAS</span>
+                <h3 class="studio-card__title">Pixel Switch — Calm ↔ Hyper</h3>
+                <p class="studio-card__desc">
+                  สวิตช์พิกเซลที่พระอาทิตย์แตกตัวเป็นเม็ดสี่เหลี่ยมแล้วประกอบใหม่เป็นพระจันทร์
+                  พร้อมสลับพื้นหลังทั้งเว็บเข้าสู่ <strong>Hyper Pop Mode</strong>!
+                </p>
+              </div>
+            </div>
+
+            <div class="pixel-switch-lab">
+              <button
+                type="button"
+                class="pixel-switch"
+                id="pixel-switch"
+                role="switch"
+                aria-checked="false"
+                aria-label="สลับโหมด Calm Bright กับ Hyper Pop"
+              >
+                <canvas id="canvas-pixel-switch" width="240" height="96" aria-hidden="true"></canvas>
+              </button>
+
+              <div class="pixel-switch__status">
+                <span class="brutal-tag" id="switch-mode-badge">MODE: CALM BRIGHT</span>
+              </div>
+              <div class="pixel-switch__hint">
+                คลิกที่สวิตช์ หรือกดปุ่ม <code>Space</code> ตอนโฟกัสเพื่อสลับโหมด
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 04: 3-Color Palette Switcher -->
+          <article class="studio-card studio-card--full studio-card--tint-mint reveal" id="palettes">
+            <div class="studio-card__head">
+              <div>
+                <span class="brutal-tag brutal-tag--mint">04 · COLOR SYSTEM</span>
+                <h3 class="studio-card__title">Live 3-Color Palette Switcher</h3>
+                <p class="studio-card__desc">
+                  กดเลือกชุดสีเพื่อเปลี่ยนธีมทั้งหน้า <strong>Hellolnwza</strong> ทันที!
+                  หรือกดปิดสีเน้นที่ 3 เพื่อเทียบอารมณ์ความจัดจ้านแบบเรียลไทม์
+                </p>
+              </div>
+              <span class="brutal-tag brutal-tag--dark" id="active-palette-label">SUNBURST POP</span>
+            </div>
+
+            <div class="palette-grid" role="group" aria-label="เลือกชุดสีของเว็บไซต์">
+              <button type="button" class="palette-card is-active" data-set-palette="sunburst" id="pal-sunburst">
+                <div class="swatch-row">
+                  <span style="background:#ffe135"></span>
+                  <span style="background:#38d6ff"></span>
+                  <span style="background:#ff5c8d"></span>
+                </div>
+                <span class="palette-card__name">Sunburst Pop</span>
+                <span class="palette-card__codes">#FFE135 · #38D6FF · #FF5C8D</span>
+              </button>
+
+              <button type="button" class="palette-card" data-set-palette="mint" id="pal-mint">
+                <div class="swatch-row">
+                  <span style="background:#3cf29e"></span>
+                  <span style="background:#ffe600"></span>
+                  <span style="background:#ff6b35"></span>
+                </div>
+                <span class="palette-card__name">Mint Volt</span>
+                <span class="palette-card__codes">#3CF29E · #FFE600 · #FF6B35</span>
+              </button>
+
+              <button type="button" class="palette-card" data-set-palette="berry" id="pal-berry">
+                <div class="swatch-row">
+                  <span style="background:#c4ff3e"></span>
+                  <span style="background:#b18cff"></span>
+                  <span style="background:#ff4d6d"></span>
+                </div>
+                <span class="palette-card__name">Berry Pop</span>
+                <span class="palette-card__codes">#C4FF3E · #B18CFF · #FF4D6D</span>
+              </button>
+
+              <button type="button" class="palette-card" data-set-palette="sky" id="pal-sky">
+                <div class="swatch-row">
+                  <span style="background:#38d6ff"></span>
+                  <span style="background:#ff8c24"></span>
+                  <span style="background:#ff4da6"></span>
+                </div>
+                <span class="palette-card__name">Sky Bang</span>
+                <span class="palette-card__codes">#38D6FF · #FF8C24 · #FF4DA6</span>
+              </button>
+            </div>
+
+            <div class="accent-toggle-bar">
+              <div style="font-size:0.9rem;font-weight:600;">
+                <strong>สูตร 2 สีหลัก + 1 สีหยุดสายตา:</strong> ลองเปิด/ปิดสีเน้นที่ 3 ดูความต่างได้ทันที
+              </div>
+              <button type="button" class="btn btn--pink btn--sm" id="accent3-toggle" aria-pressed="true">
+                สีที่ 3: ON
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Animated Stats Strip -->
+        <div class="stats-strip reveal" id="stats-strip">
+          <div class="stat-card">
+            <div class="stat-card__num" data-count-to="3" data-suffix="px">0px</div>
+            <div class="stat-card__label">ขอบดำคมกริบ</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__num" data-count-to="4" data-suffix="px">0px</div>
+            <div class="stat-card__label">เงาทึบเลื่อน</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__num" data-count-to="0" data-suffix="px">0px</div>
+            <div class="stat-card__label">มุมเหลี่ยมเป๊ะ</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-card__num" data-count-to="60" data-suffix="fps">0fps</div>
+            <div class="stat-card__label">ลื่นทุกแอนิเมชัน</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CSS Spec Copy Card -->
+    <section class="section" id="tokens">
+      <div class="container">
+        <div class="code-card reveal">
+          <div>
+            <span class="brutal-tag brutal-tag--dark">05 · DESIGN TOKEN SPEC</span>
+            <h2 class="section-title" style="margin-top:12px;">ก็อปสูตร Neubrutalism ไปใช้ต่อได้เลย!</h2>
+            <p class="studio-card__desc" style="font-size:1rem;margin-bottom:20px;">
+              ไม่มีเบลอ ไม่มีมุมมน ใช้แค่ขอบดำ <code>3px</code>, เงาแข็งทึบ <code>4px</code>,
+              และจังหวะกดปุ่มที่ยุบลงไปทับเงาพอดีเป๊ะ สัมผัสเหมือนกดสวิตช์ของเล่นจริง ๆ
+            </p>
+            <button type="button" class="btn btn--cyan btn--lg" id="copy-css-btn">
+              คัดลอก CSS Token
+            </button>
+          </div>
+
+          <div class="code-window">
+            <div class="code-window__top">
+              <span>neubrutal-tokens.css</span>
+              <span id="copy-status">READY</span>
+            </div>
+            <pre><code><span class="tok-sel">.btn-hellolnwza</span> {
+  <span class="tok-prop">border</span>: <span class="tok-val">3px solid #000000</span>;
+  <span class="tok-prop">box-shadow</span>: <span class="tok-val">4px 4px 0 #000000</span>;
+  <span class="tok-prop">border-radius</span>: <span class="tok-val">0px</span>;
+  <span class="tok-prop">background</span>: <span class="tok-val">var(--accent-1)</span>;
+  <span class="tok-prop">transition</span>: <span class="tok-val">transform 90ms ease, box-shadow 90ms ease</span>;
+}
+
+<span class="tok-sel">.btn-hellolnwza:active</span> {
+  <span class="tok-cmt">/* กดแล้วยุบลงทับเงาแบบ tactile! */</span>
+  <span class="tok-prop">transform</span>: <span class="tok-val">translate(4px, 4px)</span>;
+  <span class="tok-prop">box-shadow</span>: <span class="tok-val">0 0 0 #000000</span>;
+}</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Say Hello CTA Form -->
+    <section class="section" id="hello">
+      <div class="container">
+        <div class="cta-box reveal">
+          <div>
+            <span class="brutal-tag brutal-tag--violet">06 · SAY HELLO</span>
+            <h2 class="section-title" style="margin-top:12px;">พร้อมลุยโปรเจกต์สนุก ๆ ด้วยกันไหม?</h2>
+            <p class="studio-card__desc" style="font-size:1rem;margin-bottom:20px;">
+              ลองกรอกชื่อแล้วกดส่งดูได้เลย ฟอร์มนี้จะเช็กข้อมูลและยิงพลุฉลองให้แบบสด ๆ!
+              (เป็นเดโมฝั่งหน้าบ้าน ไม่มีการส่งข้อมูลออกนอกเครื่อง)
+            </p>
+            <div class="hero-mini-specs">
+              <span class="brutal-tag brutal-tag--yellow">ZERO BUILD</span>
+              <span class="brutal-tag brutal-tag--cyan">VANILLA HTML/CSS/JS</span>
+              <span class="brutal-tag brutal-tag--mint">GITHUB READY</span>
+            </div>
+          </div>
+
+          <form class="cta-form" id="hello-form" novalidate>
+            <div class="field">
+              <label for="sender-name">ชื่อของคุณ / NAME</label>
+              <input type="text" id="sender-name" name="name" placeholder="เช่น โอม, ฟ้า, หรือ Dev สายลุย" required />
+            </div>
+            <div class="field">
+              <label for="sender-msg">ฝากไอเดียสนุก ๆ / MESSAGE</label>
+              <textarea id="sender-msg" name="message" placeholder="อยากเพิ่มลูกเล่นอะไรใน Hellolnwza บอกได้เลย!"></textarea>
+            </div>
+            <button type="submit" class="btn btn--mint btn--lg btn--block" id="submit-hello-btn">
+              ส่งคำทักทายเลย! →
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">Hellolnwza ★</div>
+        <div style="font-size:0.84rem;color:#d6d6d6;margin-top:4px;">
+          Bright Neubrutalism Landing Page · 3px black border · 4px solid shadow · 0px radius
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#lab">Buttons Lab</a>
+        <a href="#playground">Delete UI</a>
+        <a href="#palettes">Palettes</a>
+        <a href="https://github.com/zxc12125zxc-a11y/Hellolnwza" target="_blank" rel="noopener noreferrer">GitHub Repo</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast notifications -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
