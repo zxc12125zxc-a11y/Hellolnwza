@@ -1043,14 +1043,10 @@
   let ytLoop = true;
   let ytMuted = false;
 
-  // Start collapsed on narrow mobile screens so hero stays unobstructed
   function setYtCollapsed(collapsed) {
     if (!ytDock) return;
     ytDock.classList.toggle('is-collapsed', collapsed);
     ytExpandBtn?.setAttribute('aria-expanded', String(!collapsed));
-  }
-  if (window.innerWidth <= 680) {
-    setYtCollapsed(true);
   }
 
   ytExpandBtn?.addEventListener('click', () => {
