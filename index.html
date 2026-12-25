@@ -19,7 +19,7 @@
     href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Mali:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body data-palette="sunburst" data-accent3="on" data-hyper="off">
   <!-- Scroll progress bar -->
@@ -518,9 +518,92 @@
     </div>
   </footer>
 
+  <!-- Floating YouTube Mini Music Player -->
+  <aside class="yt-player-dock" id="yt-player-dock" aria-label="เครื่องเล่นเพลง YouTube">
+    <button
+      type="button"
+      class="yt-toggle-pill"
+      id="yt-expand-btn"
+      aria-expanded="true"
+      aria-controls="yt-card"
+    >
+      <span class="yt-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+      <span id="yt-pill-text">เพลง · PLAY</span>
+    </button>
+
+    <div class="yt-card" id="yt-card">
+      <div class="yt-card__bar">
+        <div class="yt-card__title-wrap">
+          <span class="yt-eq" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+          <span class="yt-card__label" id="yt-status-label">YOUTUBE PLAYER</span>
+        </div>
+        <button
+          type="button"
+          class="yt-min-btn"
+          id="yt-collapse-btn"
+          aria-label="พับเก็บเครื่องเล่นเพลง"
+          title="พับเก็บ"
+        >
+          _
+        </button>
+      </div>
+
+      <div class="yt-frame-wrap">
+        <div id="yt-player-mount"></div>
+      </div>
+
+      <div class="yt-meta">
+        <div class="yt-track-title" id="yt-track-title">[MV] BESTie(베스티) _ Love Options(연애의 조건)</div>
+        <div class="yt-track-sub">
+          <span id="yt-track-author">1theK (원더케이)</span>
+          <a
+            id="yt-open-link"
+            href="https://youtu.be/NPqtL1dtrlA"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            เปิดบน YouTube ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="yt-controls">
+        <button type="button" class="yt-ctrl-btn yt-ctrl-btn--play" id="yt-play-btn">
+          ▶ PLAY
+        </button>
+        <button type="button" class="yt-ctrl-btn" id="yt-mute-btn" aria-pressed="false" title="ปิด/เปิดเสียง">
+          🔊
+        </button>
+        <input
+          type="range"
+          class="yt-vol"
+          id="yt-volume-slider"
+          min="0"
+          max="100"
+          value="70"
+          aria-label="ระดับเสียง"
+        />
+        <button type="button" class="yt-ctrl-btn" id="yt-loop-btn" aria-pressed="true" title="เล่นวนซ้ำ">
+          ↻
+        </button>
+      </div>
+
+      <form class="yt-url-form" id="yt-url-form">
+        <input
+          type="text"
+          class="yt-url-input"
+          id="yt-url-input"
+          placeholder="วางลิงก์ YouTube เพื่อเปลี่ยนเพลง..."
+          aria-label="วางลิงก์ YouTube"
+        />
+        <button type="submit" class="yt-ctrl-btn" id="yt-load-btn">เปลี่ยน</button>
+      </form>
+    </div>
+  </aside>
+
   <!-- Toast notifications -->
   <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

@@ -1017,4 +1017,242 @@
     );
     sio.observe(statsStrip);
   }
+
+  // ---------- 07: Floating YouTube Mini Music Player ----------
+  const ytDock = $('#yt-player-dock');
+  const ytCard = $('#yt-card');
+  const ytExpandBtn = $('#yt-expand-btn');
+  const ytCollapseBtn = $('#yt-collapse-btn');
+  const ytPillText = $('#yt-pill-text');
+  const ytStatusLabel = $('#yt-status-label');
+  const ytTrackTitle = $('#yt-track-title');
+  const ytTrackAuthor = $('#yt-track-author');
+  const ytOpenLink = $('#yt-open-link');
+  const ytPlayBtn = $('#yt-play-btn');
+  const ytMuteBtn = $('#yt-mute-btn');
+  const ytVolSlider = $('#yt-volume-slider');
+  const ytLoopBtn = $('#yt-loop-btn');
+  const ytUrlForm = $('#yt-url-form');
+  const ytUrlInput = $('#yt-url-input');
+
+  const DEFAULT_YT_ID = 'NPqtL1dtrlA';
+  let currentYtId = DEFAULT_YT_ID;
+  let ytPlayer = null;
+  let ytReady = false;
+  let ytPlaying = false;
+  let ytLoop = true;
+  let ytMuted = false;
+
+  // Start collapsed on narrow mobile screens so hero stays unobstructed
+  function setYtCollapsed(collapsed) {
+    if (!ytDock) return;
+    ytDock.classList.toggle('is-collapsed', collapsed);
+    ytExpandBtn?.setAttribute('aria-expanded', String(!collapsed));
+  }
+  if (window.innerWidth <= 680) {
+    setYtCollapsed(true);
+  }
+
+  ytExpandBtn?.addEventListener('click', () => {
+    setYtCollapsed(false);
+    playPop();
+    bumpInteraction();
+  });
+
+  ytCollapseBtn?.addEventListener('click', () => {
+    setYtCollapsed(true);
+    playPop();
+    bumpInteraction();
+  });
+
+  function extractYouTubeId(input) {
+    const raw = (input || '').trim();
+    if (!raw) return null;
+    if (/^[a-zA-Z0-9_-]{11}$/.test(raw)) return raw;
+    try {
+      const url = new URL(raw);
+      if (url.hostname === 'youtu.be') {
+        const id = url.pathname.replace('/', '').slice(0, 11);
+        return /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+      }
+      if (url.hostname.includes('youtube.com')) {
+        const v = url.searchParams.get('v');
+        if (v && /^[a-zA-Z0-9_-]{11}$/.test(v)) return v;
+        const m = url.pathname.match(/\/(?:embed|shorts|live)\/([a-zA-Z0-9_-]{11})/);
+        if (m) return m[1];
+      }
+    } catch {
+      const fallback = raw.match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{11})/);
+      if (fallback) return fallback[1];
+    }
+    return null;
+  }
+
+  function updateYtPlayingUI(playing, labelOverride) {
+    ytPlaying = playing;
+    ytCard?.classList.toggle('is-playing', playing);
+    ytExpandBtn?.classList.toggle('is-playing', playing);
+    if (ytPlayBtn) {
+      ytPlayBtn.classList.toggle('is-playing', playing);
+      ytPlayBtn.textContent = playing ? '⏸ PAUSE' : '▶ PLAY';
+    }
+    if (ytStatusLabel) {
+      ytStatusLabel.textContent = labelOverride || (playing ? 'NOW PLAYING' : 'YOUTUBE PLAYER');
+    }
+    if (ytPillText) {
+      ytPillText.textContent = playing ? 'กำลังเล่นเพลง ♪' : 'เพลง · PLAY';
+    }
+  }
+
+  async function fetchYtMeta(videoId) {
+    if (ytOpenLink) ytOpenLink.href = `https://youtu.be/${videoId}`;
+    try {
+      const res = await fetch(`https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=${videoId}&format=json`);
+      if (!res.ok) return;
+      const data = await res.json();
+      if (ytTrackTitle && data.title) ytTrackTitle.textContent = data.title;
+      if (ytTrackAuthor && data.author_name) ytTrackAuthor.textContent = data.author_name;
+    } catch {
+      // Fallback to YouTube player's internal title if available
+      try {
+        const info = ytPlayer?.getVideoData?.();
+        if (info?.title && ytTrackTitle) ytTrackTitle.textContent = info.title;
+        if (info?.author && ytTrackAuthor) ytTrackAuthor.textContent = info.author;
+      } catch {}
+    }
+  }
+
+  if (ytDock && $('#yt-player-mount')) {
+    function createYtPlayer() {
+      if (!window.YT || !window.YT.Player || ytPlayer) return;
+      ytPlayer = new window.YT.Player('yt-player-mount', {
+        videoId: currentYtId,
+        playerVars: {
+          playsinline: 1,
+          rel: 0,
+          modestbranding: 1,
+          origin: window.location.origin
+        },
+        events: {
+          onReady: (ev) => {
+            ytReady = true;
+            const vol = Number(ytVolSlider?.value ?? 70);
+            ev.target.setVolume(vol);
+            if (ytStatusLabel) ytStatusLabel.textContent = 'READY · กด PLAY';
+          },
+          onStateChange: (ev) => {
+            const S = window.YT.PlayerState;
+            if (ev.data === S.PLAYING) {
+              updateYtPlayingUI(true);
+              try {
+                const info = ev.target.getVideoData?.();
+                if (info?.title && ytTrackTitle) ytTrackTitle.textContent = info.title;
+                if (info?.author && ytTrackAuthor) ytTrackAuthor.textContent = info.author;
+              } catch {}
+            } else if (ev.data === S.PAUSED) {
+              updateYtPlayingUI(false, 'PAUSED');
+            } else if (ev.data === S.BUFFERING) {
+              updateYtPlayingUI(false, 'LOADING...');
+            } else if (ev.data === S.ENDED) {
+              if (ytLoop) {
+                ev.target.seekTo(0);
+                ev.target.playVideo();
+              } else {
+                updateYtPlayingUI(false, 'ENDED');
+              }
+            }
+          },
+          onError: (ev) => {
+            updateYtPlayingUI(false, 'EMBED ERROR');
+            const code = ev.data;
+            if (code === 101 || code === 150) {
+              showToast('คลิปนี้เจ้าของปิดการฝัง — ลองเปิดบน YouTube หรือวางลิงก์อื่นครับ', 'pink');
+            } else {
+              showToast('โหลดคลิป YouTube ไม่สำเร็จ ลองตรวจสอบลิงก์อีกครั้งครับ', 'pink');
+            }
+          }
+        }
+      });
+    }
+
+    const prevReady = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      if (typeof prevReady === 'function') prevReady();
+      createYtPlayer();
+    };
+
+    if (window.YT && window.YT.Player) {
+      createYtPlayer();
+    } else {
+      const tag = document.createElement('script');
+      tag.src = 'https://www.youtube.com/iframe_api';
+      tag.async = true;
+      document.head.appendChild(tag);
+    }
+
+    ytPlayBtn?.addEventListener('click', () => {
+      if (!ytReady || !ytPlayer) {
+        showToast('กำลังเชื่อมต่อ YouTube รอสักครู่นะครับ...', 'cyan');
+        return;
+      }
+      if (ytPlaying) {
+        ytPlayer.pauseVideo();
+      } else {
+        ytPlayer.playVideo();
+      }
+      bumpInteraction();
+    });
+
+    ytMuteBtn?.addEventListener('click', () => {
+      ytMuted = !ytMuted;
+      ytMuteBtn.setAttribute('aria-pressed', String(ytMuted));
+      ytMuteBtn.textContent = ytMuted ? '🔇' : '🔊';
+      if (ytReady && ytPlayer) {
+        if (ytMuted) ytPlayer.mute();
+        else ytPlayer.unMute();
+      }
+      bumpInteraction();
+    });
+
+    ytVolSlider?.addEventListener('input', (e) => {
+      const vol = Number(e.target.value);
+      if (ytReady && ytPlayer) {
+        ytPlayer.setVolume(vol);
+        if (vol === 0 && !ytMuted) {
+          ytMuted = true;
+          ytMuteBtn?.setAttribute('aria-pressed', 'true');
+          if (ytMuteBtn) ytMuteBtn.textContent = '🔇';
+        } else if (vol > 0 && ytMuted) {
+          ytMuted = false;
+          ytPlayer.unMute();
+          ytMuteBtn?.setAttribute('aria-pressed', 'false');
+          if (ytMuteBtn) ytMuteBtn.textContent = '🔊';
+        }
+      }
+    });
+
+    ytLoopBtn?.addEventListener('click', () => {
+      ytLoop = !ytLoop;
+      ytLoopBtn.setAttribute('aria-pressed', String(ytLoop));
+      showToast(ytLoop ? 'เปิดเล่นวนซ้ำ (Loop: ON)' : 'ปิดเล่นวนซ้ำ (Loop: OFF)', 'cyan');
+      bumpInteraction();
+    });
+
+    ytUrlForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const id = extractYouTubeId(ytUrlInput?.value);
+      if (!id) {
+        showToast('วางลิงก์ YouTube หรือรหัสวิดีโอ 11 ตัวให้ถูกต้องนะครับ', 'pink');
+        return;
+      }
+      currentYtId = id;
+      fetchYtMeta(id);
+      if (ytReady && ytPlayer) {
+        ytPlayer.loadVideoById(id);
+      }
+      if (ytUrlInput) ytUrlInput.value = '';
+      showToast('เปลี่ยนเพลง YouTube เรียบร้อย! 🎶', 'mint');
+      bumpInteraction();
+    });
+  }
 })();
